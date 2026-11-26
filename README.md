@@ -6,6 +6,12 @@ Scan the QR code on the arcade machine from your phone's camera and your phone i
 
 ---
 
+## Live Demo
+
+![LA GARRA 3D Gameplay](./docs/images/gameplay.gif)
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -16,36 +22,17 @@ flowchart LR
   Relay <-->|"WebSocket JSON (v1)"| Unity["Unity 3D Scene<br/>(integrations/unity C# SDK)"]
 ```
 
----
-
-## 3D Arcade Cabinet & Pure Rapier Physics
-
-![LA GARRA 3D Arcade Cabinet](./docs/images/cabinet.png)
+## Key Features
 
 - **Pure Skill-Based Rapier 3D Physics (`@lagarra/web`)**: Articulated 3-prong brushed-chrome mechanical claw driven by kinematic Rapier colliders (`setNextKinematicTranslation` / `setNextKinematicRotation`), compound tine scoop geometry, and velocity-capped contact impulses—no magnetic auto-grabbing and no aiming laser.
 - **Packed 62-Prize Arcade Pit**: Classic red-and-cream arcade cabinet stocked with 62 dynamic 3D rigid-body prizes filling the playfield up to the acrylic chute divider (`gacha-capsule`, `cyber-bear`, `lucky-star`, `neon-ramen`, `pixel-heart`, `golden-crown`) and a locked front-top camera.
-- **Production-Clean Interface**: Defaults to Spanish (`es`) with an instant `ES/EN` toggle. Top bar exposes only the connection pill, audio toggle, and language selector in production; debug helpers (`Turno 20s`, `Rellenar`, room-code/LAN URL fields, and keyboard shortcuts) are stripped automatically via `import.meta.env.DEV`.
-
----
-
-## Zero-Install QR Pairing & Auto-Rotating Sessions
-
-![LA GARRA QR Pairing Modal](./docs/images/qr-modal.png)
-
-- **Timed Kiosk Flow**: Pairing via QR immediately triggers a synchronized **`3 → 2 → 1 → ¡MUEVE!`** pre-turn countdown, followed by a **20-second** timer (displayed both on the phone LED strip and in the circular radial ring beside the claw).
-- **Auto-Drop & Session Rotation**: If time expires, the claw drops automatically. Once the drop cycle finishes, the server emits `SESSION_ENDED` to close the player's phone session, retires the old room code, generates a fresh 4-character room code, and auto-opens the next-session QR modal on the cabinet.
-
----
-
-## Smartphone Arcade Deck
-
-<p align="center">
-  <img src="./docs/images/controller.png" alt="LA GARRA Smartphone Arcade Deck" width="320" />
-</p>
-
 - **Physical Arcade Deck on Your Phone**: Mobile-first `100dvh` controller styled as a brushed-steel arcade panel with an interactive red ball-top joystick (drag/slide or hold `IZQ / DER`), a glossy red `SOLTAR / DROP` button, pointer capture, and vibration haptics.
-
----
+- **Timed Kiosk Turn & Auto-Rotating QR Sessions**:
+  - Pairing via QR immediately triggers a synchronized **`3 → 2 → 1 → ¡MUEVE!`** pre-turn countdown, followed by a **20-second** timer (displayed both on the phone LED strip and in the circular radial ring beside the claw).
+  - If time expires, the claw drops automatically.
+  - Once the claw completes its cycle, the server emits `SESSION_ENDED` to close the player's phone session, retires the old room code, generates a fresh 4-character room code, and auto-opens the next-session QR modal on the cabinet.
+- **Production-Clean UI & Bilingual Support (ES / EN)**: Defaults to Spanish (`es`) with an instant `ES/EN` toggle. Debug helpers (`Turno 20s`, `Rellenar`, room-code/LAN URL fields in the QR modal, and keyboard shortcuts) are stripped automatically via `import.meta.env.DEV`.
+- **Decoupled Unity C# SDK (`integrations/unity/`)**: Drop-in `LaGarraClient.cs` (zero external dependencies using `System.Net.WebSockets.ClientWebSocket`) so any Unity 3D scene can reuse the same QR smartphone controller.
 
 ## Tech Stack
 
@@ -67,7 +54,7 @@ lagarra/
 ├── integrations/
 │   └── unity/                  # Standalone Unity C# WebSocket SDK & example receiver
 └── docs/
-    ├── images/                 # Production screenshots for documentation
+    ├── images/                 # Live 3D gameplay GIF for documentation
     ├── PROTOCOL.md             # Formal WebSocket v1 message & sequence reference
     └── ARCHITECTURE.md         # Claw state machine, Rapier physics & kiosk rotation
 ```
